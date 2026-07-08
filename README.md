@@ -27,7 +27,7 @@ Beyond data engineering, the project applies rigorous statistical testing to eva
 │   ├── raw/                
 │   ├── cleaned/            
 │   ├── star_schema/        
-│   └── features and training/           
+│   └── features_and_training/           
 ├── notebooks/                 # Jupyter Notebooks detailing the execution steps
 │   ├── data_cleaning.ipynb
 │   ├── star_schema.ipynb
