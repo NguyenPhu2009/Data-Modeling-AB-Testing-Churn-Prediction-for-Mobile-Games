@@ -1,4 +1,4 @@
-# 🎮 Mobile Game Data Analytics: A/B Testing & Churn Prediction
+# Mobile Game Data Analytics: A/B Testing & Churn Prediction
 
 ![Python](https://img.shields.io/badge/Python-3.8%2B-blue?logo=python&logoColor=white)
 ![Pandas](https://img.shields.io/badge/Pandas-Data_Manipulation-150458?logo=pandas&logoColor=white)
