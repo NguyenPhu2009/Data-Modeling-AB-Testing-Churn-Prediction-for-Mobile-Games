@@ -4,7 +4,6 @@
 ![Pandas](https://img.shields.io/badge/Pandas-Data_Manipulation-150458?logo=pandas&logoColor=white)
 ![NumPy](https://img.shields.io/badge/NumPy-Array_Processing-013243?logo=numpy&logoColor=white)
 ![Scikit-Learn](https://img.shields.io/badge/Scikit_Learn-Machine_Learning-F7931E?logo=scikit-learn&logoColor=white)
-![SciPy](https://img.shields.io/badge/SciPy-Statistical_Testing-8CAAE6?logo=scipy&logoColor=white)
 ![Power BI](https://img.shields.io/badge/Power_BI-Data_Visualization-F2C811?logo=powerbi&logoColor=black)
 
 An end-to-end Data Analytics and Machine Learning pipeline designed to process mobile game logs, evaluate A/B testing results, and predict player churn using advanced Time-Windowing techniques.
