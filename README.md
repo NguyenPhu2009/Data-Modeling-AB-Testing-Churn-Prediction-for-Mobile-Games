@@ -1,36 +1,43 @@
-# Mobile Game Data Analytics: A/B Testing & Churn Prediction
+# Mobile Game Analytics: A/B Testing & Churn Prediction
 
-![Python](https://img.shields.io/badge/Python-3.8%2B-blue?logo=python&logoColor=white)
-![Pandas](https://img.shields.io/badge/Pandas-Data_Manipulation-150458?logo=pandas&logoColor=white)
-![NumPy](https://img.shields.io/badge/NumPy-Array_Processing-013243?logo=numpy&logoColor=white)
-![Scikit-Learn](https://img.shields.io/badge/Scikit_Learn-Machine_Learning-F7931E?logo=scikit-learn&logoColor=white)
-![Power BI](https://img.shields.io/badge/Power_BI-Data_Visualization-F2C811?logo=powerbi&logoColor=black)
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Pandas](https://img.shields.io/badge/Pandas-2C2D72?style=for-the-badge&logo=pandas&logoColor=white)
+![SciPy](https://img.shields.io/badge/SciPy-8CAAE6?style=for-the-badge&logo=scipy&logoColor=white)
+![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-F7931E?style=for-the-badge&logo=scikit-learn&logoColor=black)
+![SQL](https://img.shields.io/badge/SQL-003B57?style=for-the-badge&logo=postgresql&logoColor=white)
+![Power BI](https://img.shields.io/badge/Power_BI-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)
 
-An end-to-end Data Analytics and Machine Learning pipeline designed to process mobile game logs, evaluate A/B testing results, and predict player churn using advanced Time-Windowing techniques.
+## Project Overview
+Dự án phân tích hành vi của người chơi Mobile Game thông qua việc xử lý lượng lớn dữ liệu log sự kiện (~9.6 triệu lượt đăng nhập, 1 triệu lượt đăng ký, 400.000 log thanh toán). Dự án tập trung vào hai nghiệp vụ cốt lõi của ngành công nghiệp Game: Đánh giá hiệu quả tính năng mới thông qua **A/B Testing** và giữ chân người chơi bằng mô hình dự đoán rời bỏ **Churn Prediction**.
 
-## 📝 Project Overview
-In the highly competitive mobile gaming industry, retaining players and optimizing monetization are critical. This project processes over **10 million raw event logs** (registrations, logins, and microtransactions) to build a robust **Star Schema Data Warehouse**. 
+## Tính năng & Workflow cốt lõi
+1. **Data Engineering:** Xử lý và chuyển đổi cấu trúc các file Log thô thành mô hình **Star Schema** (Fact_Revenue, Fact_Daily_Activity, Dim_User...).
+2. **A/B Testing Analysis:**
+   * Thực hiện **SRM Check (Sample Ratio Mismatch)** bằng Chi-Square để đảm bảo hệ thống phân luồng traffic (50/50) không bị lỗi trước khi phân tích.
+   * So sánh tỷ lệ chuyển đổi (Conversion Rate) và Doanh thu trung bình (ARPU) giữa nhóm Control và Treatment.
+3. **Churn Prediction:** Xây dựng mô hình **Random Forest** để phân loại rủi ro rời bỏ của người chơi (High/Medium/Low Risk) dựa trên hành vi của họ trong 7 ngày đầu tiên (Feature Window).
 
-Beyond data engineering, the project applies rigorous statistical testing to evaluate a new feature's impact on monetization and deploys a Machine Learning model to predict player churn, completely avoiding the common pitfall of Data Leakage.
+## Business Insights
+### 1. Phân tích A/B Testing
+* **Kết quả:** Tính năng mới làm Tăng ý nghĩa thống kê về Tỷ lệ chuyển đổi (P-value = 0.043) nhưng KHÔNG tạo ra sự khác biệt về Doanh thu trung bình (P-value = 0.07). 
+* **Business Insight:** Tính năng thử nghiệm hoạt động rất tốt trong vai trò "mồi nhử" (Low-ticket item) để chuyển đổi người chơi cày chay (Free-to-play) thành người nạp lần đầu (First-time buyers), nhưng chưa đủ sức hút để tăng tổng chi tiêu (ARPU). Cần thiết kế thêm các gói up-sell cho tệp user mới này.
 
-## 🔄 Data Pipeline Architecture
-1. **Data Ingestion & Cleaning:** Handled missing values, UNIX timestamp conversion, and removed synthetic/outlier data (e.g., 1998 system bugs).
-2. **Data Modeling:** Designed a **Star Schema** (Fact & Dimension tables) to optimize analytical queries.
-3. **A/B Testing:** Conducted Chi-Square and Mann-Whitney U tests to evaluate Conversion Rates and ARPU.
-4. **Feature Engineering:** Applied **Registration-Relative Time Windowing** (Extracting Day 0-7 behavior to predict Day 8-21 churn).
-5. **Machine Learning:** Trained a Random Forest Classifier with balanced class weights to handle highly imbalanced game data.
-6. **BI Dashboarding:** Visualized insights and generated a "High-Risk Player" watchlist in Power BI.
+### 2. Dự đoán Churn & Tránh Overfitting
+* Tập dữ liệu game bộc lộ rõ tính chất **Day-1 Churn** (hơn 75% user từ bỏ game ngay trong 1-2 ngày đầu). Việc đưa dữ liệu thô vào mô hình dễ gây ra hiện tượng Overfitting (Accuracy giả tạo > 98%).
+* **Giải pháp:** Thiết lập ràng buộc cho thuật toán Tree-based (`max_depth=5`, `min_samples_leaf=10`) để mô hình không học vẹt. 
+* **Actionable Insight:** Nhận diện tệp **High Risk Users** ngay cuối tuần đầu tiên. Đề xuất hệ thống tự động gửi Push Notification kèm Giftcode trị giá nhỏ (~$1) vào ngày thứ 7 để tăng tỷ lệ Retention, tối ưu hóa vòng đời người chơi (LTV).
 
-## 📂 Repository Structure
+## 📂 Cấu trúc Repository
 ```text
-├── data/                      # Contains raw, cleaned, schema, and feature datasets
+├── data/
 │   ├── raw/                
 │   ├── cleaned/            
 │   ├── star_schema/        
-│   └── features_and_training/           
-├── notebooks/                 # Jupyter Notebooks detailing the execution steps
+│   └── features_and_training/            
+├── notebooks/
 │   ├── data_cleaning.ipynb
 │   ├── star_schema.ipynb
 │   ├── ab_testing.ipynb
 │   └── training.ipynb
+├── dashboard/
 └── README.md
