@@ -27,7 +27,7 @@ Dự án phân tích hành vi của người chơi Mobile Game thông qua việc
 * **Giải pháp:** Thiết lập ràng buộc cho thuật toán Tree-based (`max_depth=5`, `min_samples_leaf=10`) để mô hình không học vẹt. 
 * **Actionable Insight:** Nhận diện tệp **High Risk Users** ngay cuối tuần đầu tiên. Đề xuất hệ thống tự động gửi Push Notification kèm Giftcode trị giá nhỏ (~$1) vào ngày thứ 7 để tăng tỷ lệ Retention, tối ưu hóa vòng đời người chơi (LTV).
 
-## 📂 Cấu trúc Repository
+## Cấu trúc Repository
 ```text
 ├── data/
 │   ├── raw/                
@@ -35,9 +35,9 @@ Dự án phân tích hành vi của người chơi Mobile Game thông qua việc
 │   ├── star_schema/        
 │   └── features_and_training/            
 ├── notebooks/
-│   ├── data_cleaning.ipynb
+│   ├── data_preprocessing.ipynb
 │   ├── star_schema.ipynb
-│   ├── ab_testing.ipynb
+│   ├── AB_testing.ipynb
 │   └── training.ipynb
 ├── dashboard/
 └── README.md
