@@ -40,10 +40,3 @@ Dự án phân tích hành vi của người chơi Mobile Game thông qua việc
 │   └── training.ipynb
 ├── dashboard/
 └── README.md
-
-## Dashboard (Power BI)
-
-File PBIP: `dashboard/MobileGame_AB_Churn.pbip` (mở bằng Power BI Desktop, đổi tham số `DataFolder` thành thư mục `data` của repo).
-
-![Page 1](dashboard/images/MobileGame_AB_Churn_page1.png)
-![Page 2](dashboard/images/MobileGame_AB_Churn_page2.png)
