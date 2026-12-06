@@ -7,7 +7,7 @@
 ![Power BI](https://img.shields.io/badge/Power_BI-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)
 
 ## Project Overview
-Dự án phân tích hành vi của người chơi Mobile Game thông qua việc xử lý lượng lớn dữ liệu log sự kiện (~1 triệu lượt đăng nhập, 1 triệu lượt đăng ký, 404.770 user A/B test). Dự án tập trung vào hai nghiệp vụ cốt lõi của ngành công nghiệp Game: Đánh giá hiệu quả tính năng mới thông qua **A/B Testing** và giữ chân người chơi bằng mô hình dự đoán rời bỏ **Churn Prediction**.
+Dự án phân tích hành vi của người chơi Mobile Game thông qua việc xử lý lượng lớn dữ liệu log sự kiện (~1 triệu lượt đăng nhập, 1 triệu lượt đăng ký, 404.770 dòng A/B test (362.966 user hợp lệ sau khi làm sạch)). Dự án tập trung vào hai nghiệp vụ cốt lõi của ngành công nghiệp Game: Đánh giá hiệu quả tính năng mới thông qua **A/B Testing** và giữ chân người chơi bằng mô hình dự đoán rời bỏ **Churn Prediction**.
 
 ## Tính năng & Workflow
 1. **Data Engineering:** Xử lý và chuyển đổi cấu trúc các file Log thô thành mô hình **Star Schema** (Fact_Revenue, Fact_Daily_Activity, Dim_User...).

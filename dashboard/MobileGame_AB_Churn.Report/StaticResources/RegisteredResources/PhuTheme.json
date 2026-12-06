@@ -1,0 +1,16 @@
+{
+  "name": "PhuTheme",
+  "dataColors": [
+    "#6F8FAF",
+    "#8FAF8A",
+    "#C08F7E",
+    "#9C8FB5",
+    "#7D8B99",
+    "#C2B59B"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#2E3135",
+  "backgroundLight": "#F3F4F6",
+  "foregroundNeutralSecondary": "#6B7280",
+  "tableAccent": "#6F8FAF"
+}
