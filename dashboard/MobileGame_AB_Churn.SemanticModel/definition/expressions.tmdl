@@ -1,0 +1,5 @@
+expression DataFolder = "C:\Users\anphu\AppData\Local\Temp\claude\s\557230282697\scratchpad\Data-Modeling-AB-Testing-Churn-Prediction-for-Mobile-Games\data" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 7cdcfcdd-b2f6-4a4c-a212-0ca70296e57b
+
+	annotation PBI_ResultType = Text
+

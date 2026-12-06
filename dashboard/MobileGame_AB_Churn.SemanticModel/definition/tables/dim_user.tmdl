@@ -1,0 +1,55 @@
+table dim_user
+	lineageTag: 806d791e-bc0e-461a-bf2e-3fafc57e699a
+
+	measure Registrations = COUNTROWS(dim_user)
+		formatString: #,0
+		lineageTag: d242159f-ae0f-4f0a-896a-279266d96d7e
+
+	column uid
+		dataType: int64
+		lineageTag: b93dcbdf-ac6f-4c57-b5e1-eb4982e5811d
+		summarizeBy: sum
+		sourceColumn: uid
+
+		annotation SummarizationSetBy = Automatic
+
+	column reg_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c9cfd884-ddfc-4de5-9a48-dcb4121ed26a
+		summarizeBy: none
+		sourceColumn: reg_date
+
+		variation Variation
+			isDefault
+			relationship: d5f4c3a3-0139-4be2-99ca-f0ff2909acba
+			defaultHierarchy: LocalDateTable_4502c505-877a-4bbe-8f5e-aa17501ec07b.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column reg_date_key
+		dataType: int64
+		lineageTag: 85283fa9-3d2b-4cd5-9a05-d756640770aa
+		summarizeBy: sum
+		sourceColumn: reg_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_in_ab_test
+		dataType: int64
+		lineageTag: 79bf0e4c-2606-44f0-b7c3-7065dda46c8b
+		summarizeBy: sum
+		sourceColumn: is_in_ab_test
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_user = m
+		mode: import
+		source =
+				let
+				 Source = Csv.Document(File.Contents(DataFolder & "\dataset_star_schema\dim_user.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				 H = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				 T = Table.TransformColumnTypes(H, {{"uid", Int64.Type}, {"reg_date", type date}, {"reg_date_key", Int64.Type}, {"is_in_ab_test", Int64.Type}}, "en-US")
+				in
+				 T
+

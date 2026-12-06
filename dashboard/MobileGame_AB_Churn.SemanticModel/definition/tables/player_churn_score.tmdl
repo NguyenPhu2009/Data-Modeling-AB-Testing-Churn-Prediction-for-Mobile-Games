@@ -1,0 +1,43 @@
+table player_churn_score
+	lineageTag: 16c73c2d-f6dc-4fdb-9544-c09c6f9e8555
+
+	measure 'Scored Players' = COUNTROWS(player_churn_score)
+		formatString: #,0
+		lineageTag: f032d55d-2f23-4c12-93b3-f9f36d4a3fda
+
+	measure 'Avg Churn Probability' = AVERAGE(player_churn_score[churn_probability])
+		formatString: 0.0%
+		lineageTag: 0ef76c2f-2390-4b55-bd6b-f08cd905fdb2
+
+	measure 'High Risk Players' = CALCULATE(COUNTROWS(player_churn_score), player_churn_score[risk_segment] = "High")
+		formatString: #,0
+		lineageTag: a3705789-339d-4d47-8678-3d9e5111725e
+
+	column uid
+		dataType: int64
+		lineageTag: fd7e2eb3-e4f8-4292-95a9-37126ab6f3ac
+		summarizeBy: none
+		sourceColumn: uid
+
+	column churn_probability
+		dataType: double
+		lineageTag: 96aa972e-f830-4425-b2ac-7cda3df8bc98
+		summarizeBy: none
+		sourceColumn: churn_probability
+
+	column risk_segment
+		dataType: string
+		lineageTag: be44de06-e614-4448-95cf-d504fa0aec05
+		summarizeBy: none
+		sourceColumn: risk_segment
+
+	partition player_churn_score = m
+		mode: import
+		source =
+				let
+				 Source = Csv.Document(File.Contents(DataFolder & "\dataset_module_predict\player_churn_score.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				 H = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				 T = Table.TransformColumnTypes(H, {{"uid", Int64.Type}, {"churn_probability", type number}, {"risk_segment", type text}}, "en-US")
+				in
+				 T
+

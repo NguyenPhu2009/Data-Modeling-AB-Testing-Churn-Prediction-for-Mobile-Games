@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "MobileGame_AB_Churn"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "8e5dfe68-7403-4263-9a95-c3ccc2666599"
+  }
+}

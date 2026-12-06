@@ -1,0 +1,61 @@
+table fact_revenue
+	lineageTag: bbe86893-392d-4131-9a40-8ddf2e0cfe14
+
+	measure 'AB Users' = COUNTROWS(fact_revenue)
+		formatString: #,0
+		lineageTag: 4654a526-6296-4510-a092-9432e929cd5b
+
+	measure Payers = SUM(fact_revenue[is_payer])
+		formatString: #,0
+		lineageTag: e2df8913-eb8d-4472-909e-c6bd15653195
+
+	measure 'Conversion Rate' = AVERAGE(fact_revenue[is_payer])
+		formatString: 0.00%
+		lineageTag: 0117f3d9-a5eb-44c5-b520-884dd811d2e2
+
+	measure ARPU = AVERAGE(fact_revenue[revenue])
+		formatString: #,0.00
+		lineageTag: ca87fc5f-96f9-40fc-b55a-836ce0de6c77
+
+	measure ARPPU = DIVIDE(SUM(fact_revenue[revenue]), [Payers])
+		formatString: #,0
+		lineageTag: 37637c27-11e6-4c27-aa46-adb7c700e5bf
+
+	measure 'Total Revenue' = SUM(fact_revenue[revenue])
+		formatString: #,0
+		lineageTag: 67a2cf7c-4e2c-462a-ab50-29310ad37bb9
+
+	column uid
+		dataType: int64
+		lineageTag: 9142b1f5-b702-4e66-b886-483e4ae03210
+		summarizeBy: none
+		sourceColumn: uid
+
+	column testgroup
+		dataType: string
+		lineageTag: c2db1198-cb70-4a51-8f11-559d79e1e844
+		summarizeBy: none
+		sourceColumn: testgroup
+
+	column revenue
+		dataType: double
+		lineageTag: 06e5e4d3-223b-4b0e-b6f7-0ffea599209c
+		summarizeBy: none
+		sourceColumn: revenue
+
+	column is_payer
+		dataType: int64
+		lineageTag: a220a267-a7c5-4c37-b381-73442b30bff3
+		summarizeBy: none
+		sourceColumn: is_payer
+
+	partition fact_revenue = m
+		mode: import
+		source =
+				let
+				 Source = Csv.Document(File.Contents(DataFolder & "\dataset_star_schema\fact_revenue.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				 H = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				 T = Table.TransformColumnTypes(H, {{"uid", Int64.Type}, {"testgroup", type text}, {"revenue", type number}, {"is_payer", Int64.Type}}, "en-US")
+				in
+				 T
+

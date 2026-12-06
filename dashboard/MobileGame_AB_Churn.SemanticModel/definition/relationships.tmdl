@@ -1,0 +1,18 @@
+relationship fact_revenue_testgroup_dim_test_group
+	fromColumn: fact_revenue.testgroup
+	toColumn: dim_test_group.testgroup
+
+relationship fact_daily_activity_date_key_dim_date
+	fromColumn: fact_daily_activity.date_key
+	toColumn: dim_date.date_key
+
+relationship edffe586-f4ca-42c5-8a8b-4c5a5ef2d8d5
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_date.date
+	toColumn: LocalDateTable_94863365-86f0-42ec-9d2c-19538a5c76d1.Date
+
+relationship d5f4c3a3-0139-4be2-99ca-f0ff2909acba
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_user.reg_date
+	toColumn: LocalDateTable_4502c505-877a-4bbe-8f5e-aa17501ec07b.Date
+

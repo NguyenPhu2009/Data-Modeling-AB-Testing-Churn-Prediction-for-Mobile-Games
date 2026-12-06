@@ -1,0 +1,25 @@
+table dim_test_group
+	lineageTag: 577213f9-2646-4c09-91ff-66d983521d6e
+
+	column testgroup
+		dataType: string
+		lineageTag: 5d297682-1434-4d2d-a7f2-407064914dce
+		summarizeBy: none
+		sourceColumn: testgroup
+
+	column group_description
+		dataType: string
+		lineageTag: 98a51dad-9578-4f56-92e7-3c7096533f09
+		summarizeBy: none
+		sourceColumn: group_description
+
+	partition dim_test_group = m
+		mode: import
+		source =
+				let
+				 Source = Csv.Document(File.Contents(DataFolder & "\dataset_star_schema\dim_test_group.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				 H = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				 T = Table.TransformColumnTypes(H, {{"testgroup", type text}, {"group_description", type text}}, "en-US")
+				in
+				 T
+
