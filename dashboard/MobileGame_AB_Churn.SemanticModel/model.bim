@@ -1,0 +1,340 @@
+{
+  "compatibilityLevel": 1567,
+  "model": {
+    "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "tables": [
+      {
+        "name": "fact_revenue",
+        "columns": [
+          {
+            "name": "uid",
+            "dataType": "int64",
+            "sourceColumn": "uid",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "testgroup",
+            "dataType": "string",
+            "sourceColumn": "testgroup",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "revenue",
+            "dataType": "double",
+            "sourceColumn": "revenue",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "is_payer",
+            "dataType": "int64",
+            "sourceColumn": "is_payer",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fact_revenue",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let\n Source = Csv.Document(File.Contents(DataFolder & \"\\dataset_star_schema\\fact_revenue.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),\n H = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),\n T = Table.TransformColumnTypes(H, {{\"uid\", Int64.Type}, {\"testgroup\", type text}, {\"revenue\", type number}, {\"is_payer\", Int64.Type}}, \"en-US\")\nin\n T"
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "AB Users",
+            "expression": "COUNTROWS(fact_revenue)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Payers",
+            "expression": "SUM(fact_revenue[is_payer])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Conversion Rate",
+            "expression": "AVERAGE(fact_revenue[is_payer])",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "ARPU",
+            "expression": "AVERAGE(fact_revenue[revenue])",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "ARPPU",
+            "expression": "DIVIDE(SUM(fact_revenue[revenue]), [Payers])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Total Revenue",
+            "expression": "SUM(fact_revenue[revenue])",
+            "formatString": "#,0"
+          }
+        ]
+      },
+      {
+        "name": "dim_test_group",
+        "columns": [
+          {
+            "name": "testgroup",
+            "dataType": "string",
+            "sourceColumn": "testgroup",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "group_description",
+            "dataType": "string",
+            "sourceColumn": "group_description",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_test_group",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let\n Source = Csv.Document(File.Contents(DataFolder & \"\\dataset_star_schema\\dim_test_group.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),\n H = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),\n T = Table.TransformColumnTypes(H, {{\"testgroup\", type text}, {\"group_description\", type text}}, \"en-US\")\nin\n T"
+            }
+          }
+        ],
+        "measures": []
+      },
+      {
+        "name": "fact_daily_activity",
+        "columns": [
+          {
+            "name": "uid",
+            "dataType": "int64",
+            "sourceColumn": "uid",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "date_key",
+            "dataType": "int64",
+            "sourceColumn": "date_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "login_count_in_day",
+            "dataType": "int64",
+            "sourceColumn": "login_count_in_day",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fact_daily_activity",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let\n Source = Csv.Document(File.Contents(DataFolder & \"\\dataset_star_schema\\fact_daily_activity.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),\n H = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),\n T = Table.TransformColumnTypes(H, {{\"uid\", Int64.Type}, {\"date_key\", Int64.Type}, {\"login_count_in_day\", Int64.Type}}, \"en-US\")\nin\n T"
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Active Users",
+            "expression": "DISTINCTCOUNT(fact_daily_activity[uid])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Logins",
+            "expression": "SUM(fact_daily_activity[login_count_in_day])",
+            "formatString": "#,0"
+          }
+        ]
+      },
+      {
+        "name": "dim_date",
+        "columns": [
+          {
+            "name": "date",
+            "dataType": "dateTime",
+            "sourceColumn": "date",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "date_key",
+            "dataType": "int64",
+            "sourceColumn": "date_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "year",
+            "dataType": "int64",
+            "sourceColumn": "year",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "month",
+            "dataType": "int64",
+            "sourceColumn": "month",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "week",
+            "dataType": "int64",
+            "sourceColumn": "week",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "day_of_week",
+            "dataType": "int64",
+            "sourceColumn": "day_of_week",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "is_weekend",
+            "dataType": "int64",
+            "sourceColumn": "is_weekend",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Year Month",
+            "dataType": "string",
+            "sourceColumn": "Year Month",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_date",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let\n Source = Csv.Document(File.Contents(DataFolder & \"\\dataset_star_schema\\dim_date.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),\n H = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),\n T = Table.TransformColumnTypes(H, {{\"date\", type date}, {\"date_key\", Int64.Type}, {\"year\", Int64.Type}, {\"month\", Int64.Type}, {\"week\", Int64.Type}, {\"day_of_week\", Int64.Type}, {\"is_weekend\", Int64.Type}}, \"en-US\"),\n A0 = Table.AddColumn(T, \"Year Month\", each Date.ToText([date], \"yyyy-MM\"), type text)\nin\n A0"
+            }
+          }
+        ],
+        "measures": []
+      },
+      {
+        "name": "dim_user",
+        "columns": [
+          {
+            "name": "uid",
+            "dataType": "int64",
+            "sourceColumn": "uid",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "reg_date",
+            "dataType": "dateTime",
+            "sourceColumn": "reg_date",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "reg_date_key",
+            "dataType": "int64",
+            "sourceColumn": "reg_date_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "is_in_ab_test",
+            "dataType": "int64",
+            "sourceColumn": "is_in_ab_test",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_user",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let\n Source = Csv.Document(File.Contents(DataFolder & \"\\dataset_star_schema\\dim_user.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),\n H = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),\n T = Table.TransformColumnTypes(H, {{\"uid\", Int64.Type}, {\"reg_date\", type date}, {\"reg_date_key\", Int64.Type}, {\"is_in_ab_test\", Int64.Type}}, \"en-US\")\nin\n T"
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Registrations",
+            "expression": "COUNTROWS(dim_user)",
+            "formatString": "#,0"
+          }
+        ]
+      },
+      {
+        "name": "player_churn_score",
+        "columns": [
+          {
+            "name": "uid",
+            "dataType": "int64",
+            "sourceColumn": "uid",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "churn_probability",
+            "dataType": "double",
+            "sourceColumn": "churn_probability",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "risk_segment",
+            "dataType": "string",
+            "sourceColumn": "risk_segment",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "player_churn_score",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let\n Source = Csv.Document(File.Contents(DataFolder & \"\\dataset_module_predict\\player_churn_score.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),\n H = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),\n T = Table.TransformColumnTypes(H, {{\"uid\", Int64.Type}, {\"churn_probability\", type number}, {\"risk_segment\", type text}}, \"en-US\")\nin\n T"
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Scored Players",
+            "expression": "COUNTROWS(player_churn_score)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Avg Churn Probability",
+            "expression": "AVERAGE(player_churn_score[churn_probability])",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "High Risk Players",
+            "expression": "CALCULATE(COUNTROWS(player_churn_score), player_churn_score[risk_segment] = \"High\")",
+            "formatString": "#,0"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "fact_revenue_testgroup_dim_test_group",
+        "fromTable": "fact_revenue",
+        "fromColumn": "testgroup",
+        "toTable": "dim_test_group",
+        "toColumn": "testgroup"
+      },
+      {
+        "name": "fact_daily_activity_date_key_dim_date",
+        "fromTable": "fact_daily_activity",
+        "fromColumn": "date_key",
+        "toTable": "dim_date",
+        "toColumn": "date_key"
+      }
+    ],
+    "expressions": [
+      {
+        "name": "DataFolder",
+        "kind": "m",
+        "expression": "\"C:\\path\\to\\repo\\data\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]"
+      }
+    ]
+  }
+}
